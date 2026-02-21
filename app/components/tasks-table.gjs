@@ -41,7 +41,7 @@ class TasksTable extends Component {
         );
         const data = await response.json();
         this.tasks = data.data ?? [];
-        this.total = data.count ?? 0;
+        this.total = data.total ?? 0;
         this.loading = false;
     }
 
@@ -126,10 +126,11 @@ class TasksTable extends Component {
                     </tbody>
                 </table>
                 <div class="pagination">
-                    <button {{on "click" this.prevPage}} disabled={{this.prevDisabled}}>Atras</button>
-                    <span>Página {{this.page}} de {{this.totalPages}}</span>
-                    <button {{on "click" this.nextPage}} disabled={{this.nextDisabled}}>Adelante</button>
-                </div>
+                  <span class="pagination-total">Total: {{this.total}} registros</span>
+                  <button {{on "click" this.prevPage}} disabled={{this.prevDisabled}}>Atras</button>
+                  <span>Página {{this.page}} de {{this.totalPages}}</span>
+                  <button {{on "click" this.nextPage}} disabled={{this.nextDisabled}}>Adelante</button>
+              </div>
             {{/if}}
         </div>
     </template>
